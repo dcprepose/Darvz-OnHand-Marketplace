@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <title>Manage Listings | Darvz's OnHand Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="listings.js" defer></script>
+  <script src="listing-utils.js" defer></script>
+  <script src="manage.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Darvz's OnHand Marketplace home"><span class="brand-mark" aria-hidden="true">d.</span><span><strong>Darvz's <span>OnHand</span></strong><small>MARKETPLACE</small></span></a>
+    <nav class="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="categories.html">Categories</a><a href="buyer.html">For Sale</a></nav>
+  </div></header>
+  <main class="container page-main">
+    <div class="page-heading"><p class="eyebrow">LISTING EDITOR</p><h1>Manage listings<span class="accent">.</span></h1><p>Add, edit, or remove items, then download the listings file to save your changes.</p></div>
+    <div class="editor-notice">
+      <strong>How to save</strong>
+      <p>Changes here are a temporary draft. Download <strong>listings.js</strong>, replace the existing file in your marketplace folder, then refresh to check your changes. To update a published site, commit and push that file to GitHub.</p>
+      <p>This editor has no login and does not upload or publish anything. Don't put passwords or private information in listings.</p>
+    </div>
+    <div class="editor-layout">
+      <section class="editor-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add an item</h2>
+        <form id="listing-form">
+          <label>Item name <input name="name" maxlength="100" required></label>
+          <label>Description <textarea name="description" rows="3" maxlength="1000" placeholder="Optional details about the item"></textarea></label>
+          <div class="form-grid">
+            <label>Quantity <input name="quantity" type="number" min="0" max="1000000" step="1" value="1" required></label>
+            <label>Selling price (₱) <input name="price" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+            <label>Category
+              <select name="category" required>
+                <option value="">Select category</option><option value="electronics">Electronics</option><option value="clothing">Clothing</option><option value="home-living">Home &amp; Living</option><option value="accessories">Accessories</option><option value="others">Others</option>
+              </select>
+            </label>
+            <label>Condition
+              <select name="condition" required>
+                <option value="">Select condition</option><option>New</option><option>Used - Like New</option><option>Used - Good</option><option>Used - Fair</option>
+              </select>
+            </label>
+          </div>
+          <label>Photo URL <input name="imageUrl" type="url" maxlength="2048" placeholder="Optional HTTPS image link"><span class="field-help">Use a public HTTPS image link. Images are not uploaded by this editor.</span></label>
+          <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
+          <div class="form-actions"><button class="button button-dark" id="submit-item" type="submit">Add to draft</button><button class="button button-outline" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+        </form>
+      </section>
+      <section class="editor-panel" aria-labelledby="draft-heading">
+        <div class="draft-heading"><div><p class="eyebrow">CURRENT DRAFT</p><h2 id="draft-heading">Your items</h2></div><span class="empty-label" id="draft-count">0 items</span></div>
+        <p id="draft-empty" class="status-message">No items yet. Add one using the form.</p>
+        <div id="draft-list" class="draft-list"></div>
+        <button class="button button-dark download-button" type="button" id="download-listings">Download listings.js</button>
+      </section>
+    </div>
+    <noscript><p class="status-message">Please enable JavaScript to manage listings.</p></noscript>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>Made by <strong>Darvz The iTech</strong></span><span>Darvz's OnHand Marketplace</span></div></footer>
+</body>
+</html>

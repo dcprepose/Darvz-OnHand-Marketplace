@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Browse categories at Darvz's OnHand Marketplace.">
+  <title>Categories | Darvz's OnHand Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="listings.js" defer></script>
+  <script src="listing-utils.js" defer></script>
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Darvz's OnHand Marketplace home"><span class="brand-mark" aria-hidden="true">d.</span><span><strong>Darvz's <span>OnHand</span></strong><small>MARKETPLACE</small></span></a>
+    <nav class="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="categories.html" aria-current="page">Categories</a><a href="buyer.html">For Sale</a></nav>
+  </div></header>
+  <main class="container page-main">
+    <div class="page-heading"><p class="eyebrow">FIND SOMETHING YOU LOVE</p><h1>Explore categories<span class="accent">.</span></h1><p>Browse items by category.</p></div>
+    <p class="status-message" id="catalog-status" role="status">Loading listings...</p>
+    <div class="category-list">
+      <section id="electronics" class="category-row" data-category="electronics"><span class="row-icon electronics" aria-hidden="true">01</span><div class="category-info"><h2>Electronics</h2><p>Devices and tech finds for everyday life.</p></div><span class="empty-label">Loading...</span><div class="listing-grid category-items"></div></section>
+      <section id="clothing" class="category-row" data-category="clothing"><span class="row-icon clothing" aria-hidden="true">02</span><div class="category-info"><h2>Clothing</h2><p>Pieces to add to your wardrobe.</p></div><span class="empty-label">Loading...</span><div class="listing-grid category-items"></div></section>
+      <section id="home-living" class="category-row" data-category="home-living"><span class="row-icon home" aria-hidden="true">03</span><div class="category-info"><h2>Home &amp; Living</h2><p>Finds for a more comfortable home.</p></div><span class="empty-label">Loading...</span><div class="listing-grid category-items"></div></section>
+      <section id="accessories" class="category-row" data-category="accessories"><span class="row-icon accessories" aria-hidden="true">04</span><div class="category-info"><h2>Accessories</h2><p>Little extras for your everyday.</p></div><span class="empty-label">Loading...</span><div class="listing-grid category-items"></div></section>
+      <section id="others" class="category-row" data-category="others"><span class="row-icon others" aria-hidden="true">05</span><div class="category-info"><h2>Others</h2><p>More interesting finds in one place.</p></div><span class="empty-label">Loading...</span><div class="listing-grid category-items"></div></section>
+    </div>
+    <noscript><p class="status-message">Please enable JavaScript to view listings.</p></noscript>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>Made by <strong>Darvz The iTech</strong></span><span>Darvz's OnHand Marketplace</span></div></footer>
+</body>
+</html>
