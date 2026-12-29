@@ -189,7 +189,14 @@ function renderDraft() {
 async function openEditor() {
   editorLayout.inert = true;
   if (sheetCsvUrl) {
-    showStatus('Your shop now reads from Google Sheets. Add and edit items in your sheet.');
+    editorLayout.hidden = true;
+    document.querySelector('.page-heading p:last-child').textContent = 'Your items now come from your Google Sheet.';
+    const link = document.createElement('a');
+    link.href = 'https://docs.google.com/spreadsheets/';
+    link.textContent = 'Open Google Sheets';
+    const help = document.createElement('p');
+    help.textContent = 'Add, edit, or remove rows in your sheet. The site usually shows changes after a few minutes.';
+    document.querySelector('.editor-notice').replaceChildren(help, link);
     return;
   }
   showStatus('Loading your published items...');
