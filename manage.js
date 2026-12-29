@@ -188,6 +188,10 @@ function renderDraft() {
 
 async function openEditor() {
   editorLayout.inert = true;
+  if (sheetCsvUrl) {
+    showStatus('Your shop now reads from Google Sheets. Add and edit items in your sheet.');
+    return;
+  }
   showStatus('Loading your published items...');
   try {
     let items;

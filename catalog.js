@@ -1,7 +1,6 @@
 const statusMessage = document.querySelector('#catalog-status');
 
-try {
-  const listings = getListings();
+loadListings().then((listings) => {
   const allItemsGrid = document.querySelector('#listing-grid');
   if (allItemsGrid) {
     statusMessage.textContent = listings.length ? '' : 'No items listed yet. Please check back soon.';
@@ -19,12 +18,12 @@ try {
       countElement.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
     });
   }
-} catch (error) {
-  statusMessage.textContent = `Unable to load listings. ${error.message}`;
+}).catch((error) => {
+  if (statusMessage) statusMessage.textContent = `Unable to load listings. ${error.message}`;
   document.querySelectorAll('.category-row .empty-label').forEach((label) => {
     label.textContent = 'Unavailable';
   });
   document.querySelectorAll('[data-category-count]').forEach((countElement) => {
     countElement.textContent = 'Unavailable';
   });
-}
+});
