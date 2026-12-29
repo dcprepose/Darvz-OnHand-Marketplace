@@ -16,7 +16,9 @@ const pesoFormatter = new Intl.NumberFormat('en-PH', {
 function isValidListing(item) {
   if (!item || typeof item !== 'object') return false;
   const imageIsValid = typeof item.imageUrl === 'string' &&
-    (item.imageUrl === '' || /^https:\/\//i.test(item.imageUrl));
+    (item.imageUrl === '' || /^https:\/\//i.test(item.imageUrl) ||
+      /^images\/[\w-]+\.jpg$/.test(item.imageUrl) ||
+      /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(item.imageUrl));
   return typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 100 &&
     typeof item.description === 'string' && item.description.length <= 1000 &&
     Object.prototype.hasOwnProperty.call(listingCategories, item.category) &&

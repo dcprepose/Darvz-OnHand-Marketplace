@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111a24">
-  <title>Manage Listings | Darvz's OnHand Marketplace</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; connect-src https://api.github.com; base-uri 'none'">
+  <title>Sell Items | Darvz's OnHand Marketplace</title>
   <link rel="stylesheet" href="style.css">
   <script src="listings.js" defer></script>
   <script src="listing-utils.js" defer></script>
@@ -16,11 +18,11 @@
     <nav class="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="categories.html">Categories</a><a href="buyer.html">For Sale</a></nav>
   </div></header>
   <main class="container page-main">
-    <div class="page-heading"><p class="eyebrow">LISTING EDITOR</p><h1>Manage listings<span class="accent">.</span></h1><p>Add, edit, or remove items, then download the listings file to save your changes.</p></div>
+    <div class="page-heading"><p class="eyebrow">ADMIN ONLY</p><h1>Sell items<span class="accent">.</span></h1><p>Add, edit, or remove items, then publish them to your marketplace.</p></div>
     <div class="editor-notice">
-      <strong>How to save</strong>
-      <p>Changes here are a temporary draft. Download <strong>listings.js</strong>, replace the existing file in your marketplace folder, then refresh to check your changes. To update a published site, commit and push that file to GitHub.</p>
-      <p>This editor has no login and does not upload or publish anything. Don't put passwords or private information in listings.</p>
+      <strong>How to publish</strong>
+      <p>Add items to the draft, paste your GitHub access token, then select <strong>Publish</strong>. The live site usually updates within a few minutes.</p>
+      <p>Anyone can open this page, but publishing needs a token with access to your repository. Never share it. Listings and photos are public.</p>
     </div>
     <div class="editor-layout">
       <section class="editor-panel" aria-labelledby="form-heading">
@@ -42,7 +44,9 @@
               </select>
             </label>
           </div>
-          <label>Photo URL <input name="imageUrl" type="url" maxlength="2048" placeholder="Optional HTTPS image link"><span class="field-help">Use a public HTTPS image link. Images are not uploaded by this editor.</span></label>
+          <label>Photo <input name="photo" type="file" accept="image/*"><span class="field-help">Optional. Large photos are resized before upload.</span></label>
+          <div class="photo-preview" id="photo-preview" hidden><img alt="Selected item photo"><button class="button button-outline" id="remove-photo" type="button">Remove photo</button></div>
+          <label>Or photo link <input name="imageUrl" type="url" maxlength="2048" placeholder="Optional HTTPS image link"></label>
           <p id="editor-status" class="editor-status" role="status" aria-live="polite"></p>
           <div class="form-actions"><button class="button button-dark" id="submit-item" type="submit">Add to draft</button><button class="button button-outline" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
         </form>
@@ -51,7 +55,11 @@
         <div class="draft-heading"><div><p class="eyebrow">CURRENT DRAFT</p><h2 id="draft-heading">Your items</h2></div><span class="empty-label" id="draft-count">0 items</span></div>
         <p id="draft-empty" class="status-message">No items yet. Add one using the form.</p>
         <div id="draft-list" class="draft-list"></div>
-        <button class="button button-dark download-button" type="button" id="download-listings">Download listings.js</button>
+        <div class="publish-box">
+          <label>GitHub access token <input id="github-token" type="password" autocomplete="off" spellcheck="false"><span class="field-help">Not saved by this page. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a token</a>: choose only the Darvz-OnHand-Marketplace repository, with Contents set to Read and write.</span></label>
+          <p id="publish-status" class="editor-status" role="status" aria-live="polite"></p>
+          <div class="form-actions"><button class="button button-dark" type="button" id="publish-listings">Publish</button><button class="button button-outline" type="button" id="download-listings">Download backup</button></div>
+        </div>
       </section>
     </div>
     <noscript><p class="status-message">Please enable JavaScript to manage listings.</p></noscript>

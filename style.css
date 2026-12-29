@@ -133,7 +133,9 @@ h2 { margin-bottom: 0; font-size: 29px; font-weight: 750; letter-spacing: -.035e
 .draft-actions { flex-shrink: 0; }
 .draft-actions button { padding: 4px; border: 0; color: #91baff; background: transparent; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .draft-actions button:hover { text-decoration: underline; }
-.download-button { margin-top: 20px; }
+.publish-box { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.photo-preview { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.photo-preview img { width: 96px; height: 96px; border-radius: 7px; object-fit: cover; }
 :focus-visible { outline: 3px solid #5b98ef; outline-offset: 4px; }
 @media (max-width: 800px) {
   .hero { gap: 25px; }
