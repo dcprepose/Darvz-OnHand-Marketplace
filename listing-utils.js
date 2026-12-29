@@ -1,5 +1,5 @@
 // Paste the Google Sheet's "Publish to web" CSV link here. While empty, listings.js is used.
-const sheetCsvUrl = '';
+const sheetCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUadbebSPRQca_fj5sRCutW1Q198OPVHBLWr-uK9ohi75VJ5ZFs7rUdPE1sRtAUpakhRF5KKvWBzPW/pub?output=csv';
 const listingCategories = {
   electronics: 'Electronics',
   clothing: 'Clothing',
